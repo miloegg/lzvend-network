@@ -22,4 +22,25 @@ virtual_networks = {
     }
 
   }
+  two = {
+    name                = "bdospoke2-vnet"
+    location            = "AustraliaEast"
+    resource_group_name = "bdospokerg2"
+    address_space       = ["192.168.2.0/24"]
+    dns_servers         = ["10.0.1.4"]
+    subnets = {
+      subnet2 = {
+        name             = "subnet2"
+        address_prefixes = ["192.168.2.0/25"]
+      }
+    }
+    vwan_connection_enabled = true
+    vwan_hub_resource_id    = data.terraform_remote_state.alz_output.outputs.virtual_wan_virtual_hub_resource_ids["primary"]
+
+    vwan_security_configuration = {
+      routing_intent_enabled  = true
+      secure_internet_traffic = true
+    }
+
+  }
 }

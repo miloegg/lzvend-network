@@ -14,9 +14,21 @@ terraform {
       version = "~> 4.0"
     }
   }
+  backend "azurerm" {}
 }
 
 provider "azurerm" {
   features {}
-  subscription_id = "68be2809-9674-447c-a43d-261ef2862c29"
+}
+
+data "terraform_remote_state" "alz_output" {
+  backend = "azurerm"
+
+  config = {
+    resource_group_name  = "rg-bdonprd3-nprd3-state-southeastasia-007"
+    storage_account_name = "stobdonprsou007gkgs"
+    container_name       = "nprd3-tfstate"
+    key                  = "terraform.tfstate"
+    subscription_id      = "1543411c-a55d-46d6-93bf-2e585fd51376"
+  }
 }
