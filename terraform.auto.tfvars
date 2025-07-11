@@ -35,7 +35,8 @@ virtual_networks = {
       }
     }
     vwan_connection_enabled = true
-    vwan_hub_resource_id    = data.terraform_remote_state.alz_output.outputs.virtual_wan_virtual_hub_resource_ids["primary"]
+    # vwan_hub_resource_id    = data.terraform_remote_state.alz_output.outputs.virtual_wan_virtual_hub_resource_ids["primary"]
+    vwan_hub_resource_id = "/subscriptions/0fb0d3b2-5b3a-4db0-8e5e-d5459592651d/resourceGroups/rgbdo7-hub1-southeastasia/providers/Microsoft.Network/virtualHubs/bdo7vwan-hub1-southeastasia"
 
     vwan_security_configuration = {
       routing_intent_enabled  = true
