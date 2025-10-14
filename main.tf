@@ -1,6 +1,6 @@
 module "vnet_vending" {
   source   = "Azure/lz-vending/azurerm"
-  version  = "v6.0.0"
+  version  = "v5.1.2"
   location = "SoutheastAsia"
 
   subscription_id   = var.subscription_id

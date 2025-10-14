@@ -12,7 +12,7 @@ virtual_networks = {
         name             = "subnet1"
         address_prefixes = ["192.168.1.0/25"]
         network_security_group = {
-          key_reference = "web-nsg"
+          key_reference = "frontend-nsg"
         }
       }
     }
@@ -37,7 +37,7 @@ virtual_networks = {
         name             = "subnet2"
         address_prefixes = ["192.168.2.0/25"]
         network_security_group = {
-          key_reference = "internal-nsg"
+          key_reference = "backend-nsg"
         }
       }
     }
@@ -56,32 +56,22 @@ virtual_networks = {
 
 
 network_security_groups = {
-  "web-nsg" = {
-    name     = "web-nsg"
-    location = "SoutheastAsia"
+  "frontend-nsg" = {
+    name                = "frontend-nsg"
+    resource_group_name = "bdospokerg1"
+    location            = "SoutheastAsia"
 
     tags = {
       environment = "production"
-      project     = "webapp"
+      team        = "frontend"
     }
 
     security_rules = {
-      "allow-http" = {
-        name                       = "allow-http"
+      "allow-web" = {
+        name                       = "allow-web"
         access                     = "Allow"
         direction                  = "Inbound"
         priority                   = 100
-        protocol                   = "Tcp"
-        source_address_prefix      = "*"
-        destination_address_prefix = "*"
-        destination_port_range     = "80"
-      }
-
-      "allow-https" = {
-        name                       = "allow-https"
-        access                     = "Allow"
-        direction                  = "Inbound"
-        priority                   = 110
         protocol                   = "Tcp"
         source_address_prefix      = "*"
         destination_address_prefix = "*"
@@ -92,7 +82,7 @@ network_security_groups = {
         name                       = "deny-all-outbound"
         access                     = "Deny"
         direction                  = "Outbound"
-        priority                   = 4000
+        priority                   = 4096
         protocol                   = "*"
         source_address_prefix      = "*"
         destination_address_prefix = "*"
@@ -101,9 +91,10 @@ network_security_groups = {
     }
   }
 
-  "internal-nsg" = {
-    name     = "internal-nsg"
-    location = "AustraliaEast"
+  "backend-nsg" = {
+    name                = "backend-nsg"
+    resource_group_name = "bdospokerg2"
+    location            = "AustraliaEast"
 
     security_rules = {
       "allow-internal-ssh" = {
@@ -112,9 +103,20 @@ network_security_groups = {
         direction                  = "Inbound"
         priority                   = 200
         protocol                   = "Tcp"
-        source_address_prefixes    = ["10.0.0.0/24", "10.0.1.0/24"]
+        source_address_prefixes    = ["10.1.0.0/16", "10.2.0.0/16"]
         destination_address_prefix = "*"
         destination_port_range     = "22"
+      }
+
+      "deny-public-traffic" = {
+        name                       = "deny-public-traffic"
+        access                     = "Deny"
+        direction                  = "Inbound"
+        priority                   = 300
+        protocol                   = "*"
+        source_address_prefix      = "Internet"
+        destination_address_prefix = "*"
+        destination_port_range     = "*"
       }
     }
   }
