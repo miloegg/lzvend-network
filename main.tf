@@ -21,7 +21,9 @@ module "vnet_vending" {
 */
 
   # virtual network variables
-  virtual_network_enabled = true
-  virtual_networks        = var.virtual_networks
+  virtual_network_enabled        = true
+  virtual_networks               = var.virtual_networks
+  network_security_group_enabled = true
+  network_security_groups        = var.network_security_groups
 
 }
