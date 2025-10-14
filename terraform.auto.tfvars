@@ -12,8 +12,8 @@ virtual_networks = {
         name             = "subnet1"
         address_prefixes = ["192.168.1.0/25"]
         network_security_group = {
-          id            = "/subscriptions/0450884c-0ba2-44d8-81e5-ab63e21fe7b8/resourceGroups/bdospokerg1/providers/Microsoft.Network/networkSecurityGroups/frontend-nsg"
-          key_reference = "frontend-nsg"
+          id = "/subscriptions/0450884c-0ba2-44d8-81e5-ab63e21fe7b8/resourceGroups/bdospokerg1/providers/Microsoft.Network/networkSecurityGroups/frontend-nsg"
+          # key_reference = "frontend-nsg"
         }
       }
     }
@@ -38,8 +38,8 @@ virtual_networks = {
         name             = "subnet2"
         address_prefixes = ["192.168.2.0/25"]
         network_security_group = {
-          id            = "/subscriptions/0450884c-0ba2-44d8-81e5-ab63e21fe7b8/resourceGroups/bdospokerg2/providers/Microsoft.Network/networkSecurityGroups/backend-nsg"
-          key_reference = "backend-nsg"
+          id = "/subscriptions/0450884c-0ba2-44d8-81e5-ab63e21fe7b8/resourceGroups/bdospokerg2/providers/Microsoft.Network/networkSecurityGroups/backend-nsg"
+          # key_reference = "backend-nsg"
         }
       }
     }
