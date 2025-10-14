@@ -59,7 +59,6 @@ network_security_groups = {
   "web-nsg" = {
     name               = "web-nsg"
     location           = "SoutheastAsia"
-    resource_group_key = "bdospokerg1"
 
     tags = {
       environment = "production"
@@ -105,7 +104,6 @@ network_security_groups = {
   "internal-nsg" = {
     name               = "internal-nsg"
     location           = "AustraliaEast"
-    resource_group_key = "bdospokerg2"
 
     security_rules = {
       "allow-internal-ssh" = {
