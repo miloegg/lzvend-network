@@ -87,9 +87,9 @@ virtual_networks = {
 
 network_security_groups = {
   "frontend-nsg" = {
-    name                = "frontend-nsg"
-    resource_group_name = "bdospokerg1"
-    location            = "SoutheastAsia"
+    name               = "frontend-nsg"
+    resource_group_key = "bdospokerg1"
+    location           = "SoutheastAsia"
 
     tags = {
       environment = "production"
@@ -122,9 +122,9 @@ network_security_groups = {
   }
 
   "backend-nsg" = {
-    name                = "backend-nsg"
-    resource_group_name = "bdospokerg2"
-    location            = "AustraliaEast"
+    name               = "backend-nsg"
+    resource_group_key = "bdospokerg2"
+    location           = "AustraliaEast"
 
     security_rules = {
       "allow-internal-ssh" = {
