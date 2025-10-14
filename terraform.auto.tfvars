@@ -57,8 +57,8 @@ virtual_networks = {
 
 network_security_groups = {
   "web-nsg" = {
-    name               = "web-nsg"
-    location           = "SoutheastAsia"
+    name     = "web-nsg"
+    location = "SoutheastAsia"
 
     tags = {
       environment = "production"
@@ -102,8 +102,8 @@ network_security_groups = {
   }
 
   "internal-nsg" = {
-    name               = "internal-nsg"
-    location           = "AustraliaEast"
+    name     = "internal-nsg"
+    location = "AustraliaEast"
 
     security_rules = {
       "allow-internal-ssh" = {
