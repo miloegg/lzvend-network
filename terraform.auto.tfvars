@@ -104,19 +104,21 @@ network_security_groups = {
         priority                   = 100
         protocol                   = "Tcp"
         source_address_prefix      = "*"
+        source_port_range          = "*"
         destination_address_prefix = "*"
         destination_port_range     = "443"
       }
 
-      "deny-all-outbound" = {
-        name                       = "deny-all-outbound"
+      "deny-ssh-outbound" = {
+        name                       = "deny-ssh-outbound"
         access                     = "Deny"
         direction                  = "Outbound"
         priority                   = 4096
-        protocol                   = "*"
+        protocol                   = "Tcp"
         source_address_prefix      = "*"
+        source_port_range          = "*"
         destination_address_prefix = "*"
-        destination_port_range     = "*"
+        destination_port_range     = "22"
       }
     }
   }
@@ -134,6 +136,7 @@ network_security_groups = {
         priority                   = 200
         protocol                   = "Tcp"
         source_address_prefixes    = ["10.1.0.0/16", "10.2.0.0/16"]
+        source_port_range          = "*"
         destination_address_prefix = "*"
         destination_port_range     = "22"
       }
@@ -145,6 +148,7 @@ network_security_groups = {
         priority                   = 300
         protocol                   = "*"
         source_address_prefix      = "Internet"
+        source_port_range          = "*"
         destination_address_prefix = "*"
         destination_port_range     = "*"
       }
