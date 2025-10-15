@@ -42,6 +42,14 @@ virtual_networks = {
           key_reference = "frontend-nsg"
         }
       }
+      subnet2 = {
+        name             = "subnet2"
+        address_prefixes = ["192.168.1.128/25"]
+        network_security_group = {
+          # id = "/subscriptions/0450884c-0ba2-44d8-81e5-ab63e21fe7b8/resourceGroups/bdospokerg1/providers/Microsoft.Network/networkSecurityGroups/frontend-nsg"
+          key_reference = "frontend-nsg"
+        }
+      }
     }
 
     vwan_connection_enabled = true
@@ -49,7 +57,7 @@ virtual_networks = {
 
     vwan_security_configuration = {
       routing_intent_enabled  = true
-      secure_internet_traffic = true
+      secure_internet_traffic = false
       secure_private_traffic  = true
     }
 
