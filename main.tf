@@ -32,4 +32,8 @@ module "vnet_vending" {
   network_security_group_enabled = true
   network_security_groups        = var.network_security_groups
 
+  # custom route table
+  route_table_enabled = true
+  route_tables        = var.route_tables
+
 }

@@ -49,6 +49,9 @@ virtual_networks = {
           # id = "/subscriptions/0450884c-0ba2-44d8-81e5-ab63e21fe7b8/resourceGroups/bdospokerg1/providers/Microsoft.Network/networkSecurityGroups/frontend-nsg"
           key_reference = "frontend-nsg"
         }
+        route_table = {
+          key_reference = "rt-backend"
+        }
       }
     }
 
@@ -159,6 +162,28 @@ network_security_groups = {
         source_port_range          = "*"
         destination_address_prefix = "*"
         destination_port_range     = "*"
+      }
+    }
+  }
+}
+
+route_tables = {
+  rt-backend = {
+    name                          = "rt-backend"
+    location                      = "southeastasia"
+    resource_group_key            = "bdospokerg1"
+    bgp_route_propagation_enabled = true
+    tags = {
+      environment = "prod"
+      owner       = "network-team"
+    }
+
+    routes = {
+      to-azurefw = {
+        name                   = "to-azurefw"
+        address_prefix         = "0.0.0.0/0"
+        next_hop_type          = "VirtualAppliance"
+        next_hop_in_ip_address = "10.0.1.4"
       }
     }
   }
